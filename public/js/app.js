@@ -3683,7 +3683,7 @@ async function recomendarTutores(event) {
     const notaModo = $('buscador-modo-nota');
     if (notaModo && ['ranking', 'fallback', 'directorio', 'sin_coincidencias'].includes(modo)) {
       notaModo.innerHTML = (modo === 'ranking' || modo === 'fallback')
-        ? '<strong>Método usado en tu búsqueda:</strong> modelo de lenguaje Sentence-BERT con similitud coseno (ponderación 45/35/20 y umbral de 40 %).'
+        ? '<strong>Método usado en tu búsqueda:</strong> modelo de lenguaje Sentence-BERT con similitud coseno (ponderación 45/35/20 y umbral de 30 %).'
         : '<strong>Método usado en tu búsqueda:</strong> coincidencia de palabras clave, porque el modelo de lenguaje no estuvo disponible en este momento.';
     }
     const esFallback = modo === 'fallback' && candidatos?.length;
@@ -3696,7 +3696,7 @@ async function recomendarTutores(event) {
     const fuente = document.createElement('p');
     fuente.className = 'text-xs font-semibold text-slate-600';
     fuente.textContent = modo === 'directorio' ? 'Afinidad por palabras clave · áreas y materias de cada tutor'
-      : esFallback ? 'Ningún perfil alcanzó el 40 % de afinidad. Este es el más cercano a tu duda; Coordinación también puede orientarte.'
+      : esFallback ? 'Ningún perfil alcanzó el 30 % de afinidad. Este es el más cercano a tu duda; Coordinación también puede orientarte.'
       : 'Afinidad semántica · Sentence-BERT + similitud coseno';
     resultado.replaceChildren(fuente, ...candidatos.map(c => {
       const tarjeta = document.createElement('div');

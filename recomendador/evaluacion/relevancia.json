@@ -1,0 +1,16 @@
+{
+"Bases de datos": "bases? de datos|\\bsql\\b",
+"Redes": "redes|telecom|conmutacion|ccna",
+"Programación": "programacion|algoritmo|progra\\b|objetos",
+"Matemáticas": "matemat|calculo|algebra|ecuaciones|probabilidad|discretas",
+"IA y datos": "inteligencia artificial|\\bia\\b|ciencia de datos|analisis de datos|python",
+"Web y móvil": "\\bweb\\b|movil",
+"Sistemas operativos y hardware": "sistemas operativos|\\bso\\b|hardware|arquitectura|embebid",
+"Autómatas y compiladores": "automata|compilador|lenguajes y",
+"Seguridad informática": "seguridad|ciberseg",
+"Residencia y titulación": "residencia|titulacion|servicio social",
+"Hábitos y bienestar": "habitos|estres|orientacion personal|tecnicas de estudio|organizacion del tiempo",
+"Investigación y posgrado": "investigacion|posgrado|articulos",
+"Becas y trámites": "becas|tramites",
+"Ingeniería de software": "ingenieria de software|ing\\. de software|gestion de proyectos|proyectos"
+}

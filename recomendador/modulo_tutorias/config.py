@@ -30,9 +30,9 @@ modificar el código lógico de los pasos 1 al 5.
       un coseno de 0.10, mientras que formulaciones altamente afines alcanzan ~0.75.
       Esta transformación mapea la similitud a un porcentaje intuitivo del 0% al 100%.
 
-  · UMBRAL_AFINIDAD (τ = 0.40):
-      Punto de corte para el ranking directo. Si al menos un tutor obtiene Score >= 0.40,
-      el sistema activa el modo 'ranking'. Si ningún tutor alcanza 0.40, se activa la
+  · UMBRAL_AFINIDAD (τ = 0.30; recalibrado en dic-2026, antes 0.40):
+      Punto de corte para el ranking directo. Si al menos un tutor obtiene Score >= 0.30,
+      el sistema activa el modo 'ranking'. Si ningún tutor alcanza 0.30, se activa la
       regla de negocio 'Fallback Formativo' (nunca un rechazo estéril).
 
   · UMBRALES DE DOMINIO DE CONCEPTOS (Matriz de Brechas):
@@ -66,7 +66,7 @@ COS_MIN = 0.10
 COS_MAX = 0.75
 
 # Umbral de afinidad institucional (τ)
-UMBRAL_AFINIDAD = 0.40
+UMBRAL_AFINIDAD = 0.30
 
 # Umbrales para clasificación en la Matriz de Brechas
 UMBRAL_CONCEPTO_DOMINA = 0.55
