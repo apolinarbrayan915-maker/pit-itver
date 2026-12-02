@@ -11,7 +11,7 @@
  *       sem  = promedio de los 3 fragmentos más afines
  *       proj = sem_cv · 0.7   ·   cert = sem_cv · 0.6   (sem_cv excluye materias)
  *     cada uno normalizado con COS_MIN/COS_MAX y ponderado 45 / 35 / 20.
- *  4. Modo 'ranking' si alguien supera τ = 0.40; si no, 'fallback'.
+ *  4. Modo 'ranking' si alguien supera τ = 0.30; si no, 'fallback'.
  *
  * Los vectores de los perfiles se guardan en la tabla embeddings_cache.
  */
@@ -22,7 +22,7 @@ const { semantico } = require('../config');
 const PESOS = { sem: 0.45, proj: 0.35, cert: 0.20 };
 const COS_MIN = 0.10;
 const COS_MAX = 0.75;
-const UMBRAL = 0.40;
+const UMBRAL = 0.30; // recalibrado dic-2026 (antes 0.40): ver recomendador/evaluacion
 const LOTE = 32;
 
 const hash = (t) => crypto.createHash('sha256').update(t).digest('hex');

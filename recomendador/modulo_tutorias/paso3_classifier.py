@@ -36,7 +36,7 @@ REGLA DE NEGOCIO FUNDAMENTAL: "NUNCA UN RECHAZO ESTÉRIL"
 Un sistema educativo nunca debe responder a un estudiante con un mensaje de error
 frustrante como "No hay resultados para tu búsqueda". En su lugar:
 
-  · SI ALGÚN TUTOR ALCANZA EL UMBRAL (Score >= τ = 0.40):
+  · SI ALGÚN TUTOR ALCANZA EL UMBRAL (Score >= τ = 0.30):
       -> Modo 'RANKING': Se ordena y presenta a los mejores tutores recomendados,
          acompañados de su disponibilidad de cupo y horario.
 
@@ -342,7 +342,7 @@ class Clasificador:
         ]
         claves = catalogo.detectar_conceptos(consulta)
 
-        # Regla de corte institucional: Score >= UMBRAL_AFINIDAD (0.40)
+        # Regla de corte institucional: Score >= UMBRAL_AFINIDAD (0.30)
         aprobados = [c for c in candidatos if c.score >= config.UMBRAL_AFINIDAD]
         if aprobados:
             elegidos = aprobados[:top_k]
