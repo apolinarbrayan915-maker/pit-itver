@@ -54,7 +54,6 @@ for f in montserrat/300 montserrat/400 montserrat/500 montserrat/600 montserrat/
          montserrat/300-italic barlow/300 barlow/400 barlow/500; do
   cat "$HERR/node_modules/@fontsource/$f.css" >> "$VENDOR/fuentes/fuentes.css"
 done
-cp "$HERR"/node_modules/@fontsource/{montserrat,barlow}/files/*latin*.woff2 "$VENDOR/fuentes/files/"
 # Solo se dejan los alfabetos latino y latino extendido (español), en formato woff2.
 node -e '
 const fs = require("fs"); const p = process.argv[1];
@@ -63,6 +62,9 @@ const latinos = bloques.filter((b) => /-latin-(ext-)?\d/.test(b))
   .map((b) => b.replace(/,\s*url\([^)]*\.woff\)\s*format\([^)]*\)/g, ""));
 fs.writeFileSync(p, latinos.join("\n") + "\n");
 ' "$VENDOR/fuentes/fuentes.css"
+for f in $(grep -o 'files/[^)]*\.woff2' "$VENDOR/fuentes/fuentes.css"); do
+  cp "$HERR"/node_modules/@fontsource/*/"$f" "$VENDOR/fuentes/files/"
+done
 
 for html in "$ETAPA"/public/*.html; do
   sed -i \
@@ -91,7 +93,9 @@ cp "$RAIZ/database/sql-manual/1_crear_usuario_y_base.sql" "$SQLDIR/"
   echo "-- Ejecútalo CONECTADO A LA BASE pit_itver (no a la base postgres), después de 1_crear_usuario_y_base.sql."
   echo "-- Generado el $(date +%Y-%m-%d) desde el commit $(git -C "$RAIZ" rev-parse --short HEAD)."
   echo
-  pg_dump -d "$BDTMP" --schema=pit --no-owner --no-privileges --encoding=UTF8 | grep -v '^SET transaction_timeout' \
+  # INSERT en lugar de COPY y sin metacomandos (\\restrict): así corre igual en psql y en pgAdmin.
+  pg_dump -d "$BDTMP" --schema=pit --no-owner --no-privileges --encoding=UTF8 --inserts --rows-per-insert=200 \
+    | grep -v -e '^SET transaction_timeout' -e '^\\restrict' -e '^\\unrestrict' \
     | sed -e 's/^CREATE SCHEMA pit;/CREATE SCHEMA IF NOT EXISTS pit;/'
   echo
   echo "-- Permisos para el usuario de la aplicación"
