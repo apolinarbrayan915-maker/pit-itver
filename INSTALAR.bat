@@ -11,9 +11,11 @@ where node >nul 2>nul
 if errorlevel 1 goto sinNode
 for /f "delims=" %%v in ('node -v') do echo [ok] Node.js %%v encontrado.
 
-node scripts\puerto.js 5432
+node scripts\puerto.js bd
 if errorlevel 1 goto sinPostgres
-echo [ok] PostgreSQL responde en el puerto 5432.
+echo [ok] PostgreSQL responde.
+
+:dependencias
 
 if exist node_modules\express\package.json goto instalar
 echo.
@@ -49,8 +51,12 @@ echo [X] PostgreSQL no responde en el puerto 5432.
 echo     1. Si no lo has instalado: https://www.postgresql.org/download/windows/
 echo     2. Si ya esta instalado: tecla Windows, escribe "Servicios", busca
 echo        "postgresql-x64-..." y pulsa "Iniciar". Luego vuelve a abrir este archivo.
-pause
-exit /b 1
+echo     3. Si lo instalaste en OTRO puerto (por ejemplo 5433), puedes continuar
+echo        y escribir ese puerto cuando te lo pregunte.
+echo.
+choice /c SN /m "Continuar de todos modos"
+if errorlevel 2 exit /b 1
+goto dependencias
 
 :errorNpm
 echo [X] No se pudieron descargar las librerias. Revisa la conexion a internet.

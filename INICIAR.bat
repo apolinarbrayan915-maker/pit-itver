@@ -7,15 +7,15 @@ if not exist .env goto sinEnv
 where node >nul 2>nul
 if errorlevel 1 goto sinNode
 
-node scripts\puerto.js 3000
+node scripts\puerto.js app
 if not errorlevel 1 goto yaAbierta
 
-node scripts\puerto.js 5432
+node scripts\puerto.js bd
 if errorlevel 1 goto sinPostgres
 
 echo ==========================================================
-echo   Plataforma PIT ITVER encendida en http://localhost:3000
-echo   El navegador se abrira solo en unos segundos.
+echo   Plataforma PIT ITVER encendida. El navegador se abrira
+echo   solo en unos segundos (http://localhost:3000).
 echo   Deja esta ventana ABIERTA mientras uses la plataforma.
 echo   Para apagarla: cierra esta ventana (o Ctrl + C).
 echo ==========================================================
@@ -43,7 +43,7 @@ pause
 exit /b 1
 
 :sinPostgres
-echo [X] PostgreSQL no esta encendido (puerto 5432).
+echo [X] PostgreSQL no esta encendido.
 echo     Tecla Windows, escribe "Servicios", busca "postgresql-x64-..." y pulsa "Iniciar".
 pause
 exit /b 1
