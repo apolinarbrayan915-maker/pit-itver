@@ -129,7 +129,7 @@ async function main() {
   });
   if (r.status !== 0) {
     throw new Error('Falló la carga de las tablas (ver el mensaje de arriba).\n' +
-      '  Si ya existía una base de datos de una versión anterior, ejecuta: npm run instalar -- --reiniciar');
+      '  Si ya existía una base de datos de una versión anterior, usa REINICIAR_DATOS.bat (o: npm run instalar -- --reiniciar)');
   }
 
   console.log('\n✔ Instalación terminada.');
